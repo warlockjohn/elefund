@@ -6,7 +6,7 @@ import os
 
 EMAIL = 'elefund.app@gmail.com'
 STORE = 'https://apps.apple.com/app/id6834545941'  # Elefund в App Store (откроется магазин страны посетителя)
-UPDATED = {'ru': '13 ноября 2026', 'en': 'November 13, 2026', 'kk': '2026 жылғы 13 қараша'}
+UPDATED = {'ru': '30 ноября 2026', 'en': 'November 30, 2026', 'kk': '2026 жылғы 30 қараша'}
 LANGS = ['ru', 'en', 'kk']
 LANG_LABEL = {'ru': 'Рус', 'en': 'Eng', 'kk': 'Қаз'}
 
@@ -74,21 +74,24 @@ T = {
         'updated': 'Обновлено',
         'privacy': [
             ('', '<p class="hi"><b>Коротко:</b> Elefund не собирает ваши данные. Нет регистрации, нет наших серверов, нет рекламы и аналитики. Всё, что вы вносите, хранится только на вашем устройстве.</p>'),
-            ('Какие данные хранит приложение', '<p>Счета, операции, статьи, бюджеты, цели, чеки и настройки хранятся в базе данных внутри приложения на вашем iPhone. Разработчик не имеет к ним доступа.</p>'),
+            ('Какие данные хранит приложение', '<p>Счета, операции, статьи, бюджеты, цели, чеки и настройки хранятся в базе данных внутри приложения на вашем телефоне (iPhone или Android). Разработчик не имеет к ним доступа.</p>'),
             ('Когда приложение выходит в интернет', '<ul>'
                 '<li><b>Курсы валют.</b> Приложение загружает официальные курсы с сайта Национального банка Казахстана (nationalbank.kz). Ваши данные при этом не передаются.</li>'
                 '<li><b>Чеки по QR.</b> Когда вы сканируете чек, его реквизиты из QR-кода (номер кассы, номер чека, дата, сумма) отправляются оператору фискальных данных, выдавшему чек, чтобы получить список покупок. Больше ничего не передаётся.</li>'
                 '<li><b>PDF-выписки.</b> Выписки разбираются прямо на телефоне и никуда не отправляются.</li>'
-                '<li><b>Покупки.</b> Оплату Pro обрабатывает Apple. Для проверки подписки используется сервис RevenueCat: он получает анонимный идентификатор покупки и сведения о ней от Apple, но не ваши финансовые данные, имя или почту.</li>'
+                '<li><b>Голосовой ввод.</b> Речь распознаёт системная служба телефона: на iPhone — Apple, на Android — Google. Когда это возможно, распознавание идёт прямо на телефоне, иначе — на серверах Apple или Google по их правилам. Приложение не сохраняет запись голоса и никуда её не отправляет — использует только распознанный текст.</li>'
+                '<li><b>Покупки.</b> Оплату Pro обрабатывает Apple (App Store) или Google (Google Play). Для проверки подписки используется сервис RevenueCat: он получает от магазина анонимный идентификатор покупки и сведения о ней, но не ваши финансовые данные, имя или почту.</li>'
                 '</ul>'),
-            ('Резервные копии', '<p>Копии создаются по вашей команде и автоматически — в папке приложения на телефоне. Файл копии вы можете сохранить куда угодно через меню «Поделиться». Если задан пароль, копия шифруется (AES-256), а пароль хранится в защищённом хранилище iOS (Keychain). Без пароля зашифрованную копию открыть нельзя — в том числе разработчику.</p>'),
+            ('Резервные копии', '<p>Копии создаются по вашей команде и автоматически — в папке приложения на телефоне. Файл копии вы можете сохранить куда угодно через меню «Поделиться». Если задан пароль, копия шифруется (AES-256), а пароль хранится в защищённом хранилище системы (Keychain на iPhone, Keystore на Android). Без пароля зашифрованную копию открыть нельзя — в том числе разработчику.</p>'
+                '<p>На iPhone можно включить копии в iCloud Drive — они хранятся в вашем iCloud, у разработчика доступа к ним нет. Данные приложения также могут попадать в системную резервную копию телефона (iCloud или Google), если она включена в настройках телефона, — она хранится в вашем аккаунте Apple или Google.</p>'),
             ('Разрешения', '<ul>'
                 '<li><b>Камера</b> — только чтобы сканировать QR-код чека. Снимки не сохраняются.</li>'
-                '<li><b>Face ID</b> — для блокировки приложения. Проверку выполняет iOS; приложение не получает биометрические данные.</li>'
+                '<li><b>Микрофон и распознавание речи</b> — только для голосового ввода, когда вы сами нажали кнопку микрофона.</li>'
+                '<li><b>Face ID или отпечаток пальца</b> — для блокировки приложения. Проверку выполняет система телефона; приложение не получает биометрические данные.</li>'
                 '<li><b>Уведомления</b> — для напоминаний, которые вы сами включили. Они создаются на телефоне.</li>'
                 '<li><b>Файлы и фото</b> — только те, что вы сами выбрали: выписка, копия, скриншот для письма разработчику.</li>'
                 '</ul>'),
-            ('Письма разработчику', '<p>«Написать разработчику» открывает стандартное меню «Поделиться»: вы сами выбираете, куда и что отправить. К тексту добавляется служебная строка — версия приложения, версия iOS, модель телефона и язык, — чтобы было проще разобраться в проблеме.</p>'),
+            ('Письма разработчику', '<p>«Написать разработчику» открывает стандартное меню «Поделиться»: вы сами выбираете, куда и что отправить. К тексту добавляется служебная строка — версия приложения, версия iOS или Android, модель телефона и язык, — чтобы было проще разобраться в проблеме.</p>'),
             ('Удаление данных', '<p>Удалите приложение — и все его данные будут удалены с телефона. Также можно стереть данные в настройках приложения. Копии, которые вы сохранили сами, остаются там, куда вы их сохранили.</p>'),
             ('Дети', '<p>Приложение не предназначено для детей младше 13 лет и не собирает данные о них.</p>'),
             ('Изменения', '<p>Если политика изменится, новая версия появится на этой странице с новой датой.</p>'),
@@ -165,21 +168,24 @@ T = {
         'updated': 'Updated',
         'privacy': [
             ('', '<p class="hi"><b>In short:</b> Elefund does not collect your data. No sign-up, no servers of ours, no ads, no analytics. Everything you enter stays on your device.</p>'),
-            ('What the app stores', '<p>Accounts, transactions, categories, budgets, goals, receipts and settings are stored in a database inside the app on your iPhone. The developer has no access to them.</p>'),
+            ('What the app stores', '<p>Accounts, transactions, categories, budgets, goals, receipts and settings are stored in a database inside the app on your phone (iPhone or Android). The developer has no access to them.</p>'),
             ('When the app goes online', '<ul>'
                 '<li><b>Exchange rates.</b> The app downloads official rates from the National Bank of Kazakhstan (nationalbank.kz). None of your data is sent.</li>'
                 '<li><b>QR receipts.</b> When you scan a receipt, the details from its QR code (cash register number, receipt number, date, amount) are sent to the fiscal data operator that issued it, to get the list of purchases. Nothing else is sent.</li>'
                 '<li><b>PDF statements.</b> Statements are processed right on the phone and never sent anywhere.</li>'
-                '<li><b>Purchases.</b> Pro payments are processed by Apple. Subscription status is checked with RevenueCat, which receives an anonymous purchase ID and purchase details from Apple — not your financial data, name or email.</li>'
+                '<li><b>Voice input.</b> Speech is recognized by the phone’s system service: Apple on iPhone, Google on Android. When possible, recognition runs on the phone; otherwise on Apple or Google servers under their terms. The app does not save or send the voice recording — it only uses the recognized text.</li>'
+                '<li><b>Purchases.</b> Pro payments are processed by Apple (App Store) or Google (Google Play). Subscription status is checked with RevenueCat, which receives an anonymous purchase ID and purchase details from the store — not your financial data, name or email.</li>'
                 '</ul>'),
-            ('Backups', '<p>Backups are created on request and automatically, in the app folder on your phone. You can save a backup file anywhere via the Share menu. If you set a password, the backup is encrypted (AES-256) and the password is kept in the iOS Keychain. An encrypted backup cannot be opened without the password — including by the developer.</p>'),
+            ('Backups', '<p>Backups are created on request and automatically, in the app folder on your phone. You can save a backup file anywhere via the Share menu. If you set a password, the backup is encrypted (AES-256) and the password is kept in the system’s secure storage (Keychain on iPhone, Keystore on Android). An encrypted backup cannot be opened without the password — including by the developer.</p>'
+                '<p>On iPhone you can turn on backups to iCloud Drive — they are stored in your iCloud, and the developer has no access to them. App data may also be included in the phone’s system backup (iCloud or Google) if it is turned on in the phone settings — it is stored in your Apple or Google account.</p>'),
             ('Permissions', '<ul>'
                 '<li><b>Camera</b> — only to scan receipt QR codes. Images are not saved.</li>'
-                '<li><b>Face ID</b> — to lock the app. iOS performs the check; the app never receives biometric data.</li>'
+                '<li><b>Microphone and speech recognition</b> — only for voice input, when you tap the microphone button.</li>'
+                '<li><b>Face ID or fingerprint</b> — to lock the app. The phone’s system performs the check; the app never receives biometric data.</li>'
                 '<li><b>Notifications</b> — for reminders you turn on. They are scheduled on the phone.</li>'
                 '<li><b>Files and photos</b> — only the ones you pick: a statement, a backup, a screenshot for a message to the developer.</li>'
                 '</ul>'),
-            ('Messages to the developer', '<p>“Contact the developer” opens the standard Share menu: you choose where and what to send. A technical line is added to your text — app version, iOS version, phone model and language — to make problems easier to solve.</p>'),
+            ('Messages to the developer', '<p>“Contact the developer” opens the standard Share menu: you choose where and what to send. A technical line is added to your text — app version, iOS or Android version, phone model and language — to make problems easier to solve.</p>'),
             ('Deleting data', '<p>Delete the app and all its data is removed from the phone. You can also erase data in the app settings. Backups you saved yourself stay wherever you saved them.</p>'),
             ('Children', '<p>The app is not intended for children under 13 and does not collect data about them.</p>'),
             ('Changes', '<p>If this policy changes, the new version will appear on this page with a new date.</p>'),
@@ -256,21 +262,24 @@ T = {
         'updated': 'Жаңартылды',
         'privacy': [
             ('', '<p class="hi"><b>Қысқаша:</b> Elefund деректеріңізді жинамайды. Тіркеу жоқ, біздің серверлер жоқ, жарнама мен аналитика жоқ. Енгізгеніңіздің бәрі тек құрылғыңызда сақталады.</p>'),
-            ('Қосымша қандай деректерді сақтайды', '<p>Шоттар, операциялар, баптар, бюджеттер, мақсаттар, чектер мен баптаулар iPhone-дағы қосымшаның ішіндегі дерекқорда сақталады. Әзірлеушінің оларға қолжетімділігі жоқ.</p>'),
+            ('Қосымша қандай деректерді сақтайды', '<p>Шоттар, операциялар, баптар, бюджеттер, мақсаттар, чектер мен баптаулар телефоныңыздағы (iPhone немесе Android) қосымшаның ішіндегі дерекқорда сақталады. Әзірлеушінің оларға қолжетімділігі жоқ.</p>'),
             ('Қосымша қашан интернетке шығады', '<ul>'
                 '<li><b>Валюта бағамдары.</b> Қосымша ресми бағамдарды Қазақстан Ұлттық банкінің сайтынан (nationalbank.kz) жүктейді. Сіздің деректеріңіз жіберілмейді.</li>'
                 '<li><b>QR-чектер.</b> Чекті сканерлегенде QR-кодтағы деректемелер (касса нөмірі, чек нөмірі, күні, сомасы) сатып алулар тізімін алу үшін чекті берген фискалдық деректер операторына жіберіледі. Басқа ештеңе жіберілмейді.</li>'
                 '<li><b>PDF-үзінділер.</b> Үзінділер телефонның өзінде өңделеді және ешқайда жіберілмейді.</li>'
-                '<li><b>Сатып алулар.</b> Pro төлемін Apple өңдейді. Жазылымды тексеру үшін RevenueCat қызметі қолданылады: ол Apple-дан сатып алудың анонимді идентификаторы мен мәліметтерін алады, бірақ қаржы деректеріңізді, атыңызды немесе поштаңызды алмайды.</li>'
+                '<li><b>Дауыспен енгізу.</b> Сөзді телефонның жүйелік қызметі таниды: iPhone-да — Apple, Android-та — Google. Мүмкін болса, тану телефонның өзінде жүреді, әйтпесе — Apple немесе Google серверлерінде, олардың ережелері бойынша. Қосымша дауыс жазбасын сақтамайды және ешқайда жібермейді — тек танылған мәтінді пайдаланады.</li>'
+                '<li><b>Сатып алулар.</b> Pro төлемін Apple (App Store) немесе Google (Google Play) өңдейді. Жазылымды тексеру үшін RevenueCat қызметі қолданылады: ол дүкеннен сатып алудың анонимді идентификаторы мен мәліметтерін алады, бірақ қаржы деректеріңізді, атыңызды немесе поштаңызды алмайды.</li>'
                 '</ul>'),
-            ('Сақтық көшірмелер', '<p>Көшірмелер сіздің пәрменіңізбен және автоматты түрде телефондағы қосымша қалтасында жасалады. Көшірме файлын «Бөлісу» мәзірі арқылы кез келген жерге сақтай аласыз. Құпиясөз орнатылса, көшірме шифрланады (AES-256), ал құпиясөз iOS қорғалған қоймасында (Keychain) сақталады. Шифрланған көшірмені құпиясөзсіз ешкім аша алмайды — әзірлеуші де.</p>'),
+            ('Сақтық көшірмелер', '<p>Көшірмелер сіздің пәрменіңізбен және автоматты түрде телефондағы қосымша қалтасында жасалады. Көшірме файлын «Бөлісу» мәзірі арқылы кез келген жерге сақтай аласыз. Құпиясөз орнатылса, көшірме шифрланады (AES-256), ал құпиясөз жүйенің қорғалған қоймасында (iPhone-да Keychain, Android-та Keystore) сақталады. Шифрланған көшірмені құпиясөзсіз ешкім аша алмайды — әзірлеуші де.</p>'
+                '<p>iPhone-да iCloud Drive-қа көшірмелерді қосуға болады — олар сіздің iCloud-ыңызда сақталады, әзірлеушінің оларға қолжетімділігі жоқ. Телефон баптауларында жүйелік сақтық көшірме (iCloud немесе Google) қосулы болса, қосымша деректері соған да кіруі мүмкін — ол сіздің Apple немесе Google аккаунтыңызда сақталады.</p>'),
             ('Рұқсаттар', '<ul>'
                 '<li><b>Камера</b> — тек чектің QR-кодын сканерлеу үшін. Суреттер сақталмайды.</li>'
-                '<li><b>Face ID</b> — қосымшаны бұғаттау үшін. Тексеруді iOS жүргізеді; қосымша биометриялық деректерді алмайды.</li>'
+                '<li><b>Микрофон және сөзді тану</b> — тек дауыспен енгізу үшін, микрофон түймесін өзіңіз басқанда.</li>'
+                '<li><b>Face ID немесе саусақ ізі</b> — қосымшаны бұғаттау үшін. Тексеруді телефон жүйесі жүргізеді; қосымша биометриялық деректерді алмайды.</li>'
                 '<li><b>Хабарландырулар</b> — өзіңіз қосқан еске салғыштар үшін. Олар телефонда жасалады.</li>'
                 '<li><b>Файлдар мен фотолар</b> — тек өзіңіз таңдағандары: үзінді, көшірме, әзірлеушіге хатқа скриншот.</li>'
                 '</ul>'),
-            ('Әзірлеушіге хат', '<p>«Әзірлеушіге жазу» стандартты «Бөлісу» мәзірін ашады: қайда және не жіберетініңізді өзіңіз таңдайсыз. Мәселені шешу оңай болуы үшін мәтінге қызметтік жол қосылады — қосымша нұсқасы, iOS нұсқасы, телефон моделі және тіл.</p>'),
+            ('Әзірлеушіге хат', '<p>«Әзірлеушіге жазу» стандартты «Бөлісу» мәзірін ашады: қайда және не жіберетініңізді өзіңіз таңдайсыз. Мәселені шешу оңай болуы үшін мәтінге қызметтік жол қосылады — қосымша нұсқасы, iOS немесе Android нұсқасы, телефон моделі және тіл.</p>'),
             ('Деректерді жою', '<p>Қосымшаны жойсаңыз, оның барлық деректері телефоннан жойылады. Деректерді қосымша баптауларында да өшіруге болады. Өзіңіз сақтаған көшірмелер сақтаған жеріңізде қалады.</p>'),
             ('Балалар', '<p>Қосымша 13 жасқа толмаған балаларға арналмаған және олар туралы деректер жинамайды.</p>'),
             ('Өзгерістер', '<p>Саясат өзгерсе, жаңа нұсқасы осы бетте жаңа күнімен пайда болады.</p>'),
