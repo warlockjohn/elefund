@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скачать Elefund</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Elefund — учёт денег, который сходится">
+<meta property="og:description" content="Знайте, сколько можно тратить до зарплаты. Для iPhone и Android.">
+<meta property="og:image" content="https://warlockjohn.github.io/elefund/assets/icon.png">
+<link rel="icon" href="/elefund/assets/favicon.png">
+<link rel="stylesheet" href="/elefund/style.css">
+<style>
+  .get { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; }
+  .get img { width: 96px; height: 96px; border-radius: 22px; }
+  .get .badge { min-width: 230px; text-align: center; }
+</style>
+</head>
+<body>
+<!-- Одна ссылка для рекламы и соцсетей: айфон → App Store, Android → Google Play, компьютер → кнопки.
+     Метка источника: /elefund/get/?src=threads (по умолчанию instagram). -->
+<div class="get">
+  <img src="/elefund/assets/icon.png" alt="Elefund">
+  <h1>Elefund</h1>
+  <p>Знайте, сколько можно тратить до зарплаты</p>
+  <a class="badge" id="ios" href="https://apps.apple.com/app/id6834545941"><span><small>Для iPhone</small>Скачать в App Store</span></a>
+  <a class="badge" id="android" href="https://play.google.com/store/apps/details?id=com.elefund.app"><span><small>Для Android</small>Скачать в Google Play</span></a>
+</div>
+<script>
+(function () {
+  var src = (new URLSearchParams(location.search).get('src') || 'instagram').replace(/[^\w-]/g, '').slice(0, 40) || 'instagram';
+  var ref = encodeURIComponent('utm_source=' + src + '&utm_campaign=elefund');
+  var ios = 'https://apps.apple.com/app/apple-store/id6834545941?pt=129798831&ct=' + src + '&mt=8';
+  var play = 'https://play.google.com/store/apps/details?id=com.elefund.app&referrer=' + ref;
+  var market = 'market://details?id=com.elefund.app&referrer=' + ref;
+  document.getElementById('ios').href = ios;
+  document.getElementById('android').href = play;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    location.replace(ios);
+  } else if (/Android/i.test(ua)) {
+    // Сразу в приложение Google Play; если не открылось — веб-страница магазина
+    location.href = market;
+    setTimeout(function () { if (!document.hidden) location.replace(play); }, 1200);
+  }
+})();
+</script>
+</body>
+</html>
